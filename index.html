@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' blob: data:; img-src 'self' blob: data:; style-src 'self'; font-src 'self' blob: data:; base-uri 'none'; form-action 'none'">
+<title>书籍转换</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="app.css">
+</head>
+<body class="none">
+<header class="top">
+  <input id="libTitle" value="我的书架" maxlength="60" aria-label="书库名" spellcheck="false">
+  <div class="gauge" id="gauge" hidden><div class="bar"><i id="fill"></i></div><strong id="total"></strong><span id="verdict"></span></div>
+  <label class="builtin" id="builtin" hidden><input type="checkbox">内置在世界里</label>
+  <div class="grow"></div>
+  <button id="addFiles">添加文件</button>
+  <button id="addDir">添加文件夹</button>
+  <button id="save" title="Ctrl+S" disabled>保存</button>
+  <button id="export" class="primary" disabled>导出</button>
+  <a href="guide.html" target="_blank" rel="noopener" title="导出后如何把 .vrbk 变成 VRChat 直链">如何变直链？</a>
+  <input id="fileIn" type="file" multiple accept=".txt,.md,.epub,.pdf,.vrbk,.vrbkproj,.json,.jpg,.jpeg,.png,.webp" hidden>
+  <input id="dirIn" type="file" webkitdirectory hidden>
+</header>
+<main>
+  <aside class="books">
+    <div id="problems"></div>
+    <div class="shelf" id="shelf"></div>
+    <ol id="list"></ol>
+  </aside>
+  <section class="stage" id="stage">
+    <div class="empty" id="empty">
+      <p class="big">拖入 TXT、EPUB、PDF、VRBK</p>
+      <p><button id="pick" class="primary">选择文件</button> <button id="pickDir">选择文件夹</button></p>
+    </div>
+    <div class="viewer" id="viewer" hidden>
+      <nav class="vtabs"><button data-v="page" class="on">书页</button><button data-v="cover">封面</button><button id="before" hidden>原扫描</button><select id="toc" aria-label="目录"></select></nav>
+      <div class="spread" id="spread"><canvas id="cl"></canvas><canvas id="cr"></canvas></div>
+      <div class="cover" id="cover" hidden><div class="flat"><div id="flat"><canvas id="cw"></canvas></div></div><canvas id="c3" tabindex="0" aria-label="合书预览"></canvas></div>
+      <div class="pager"><button id="prev" aria-label="向左翻">←</button><input id="slider" type="range" min="0" value="0" aria-label="页码"><button id="next" aria-label="向右翻">→</button><output id="pno"></output></div>
+    </div>
+    <div class="busy" id="busy" hidden><span id="busyText"></span><progress id="prog" max="1" value="0"></progress></div>
+  </section>
+  <aside class="panel">
+    <nav class="tabs"><button data-t="book" class="on">本书</button><button data-t="cover">封面</button><button data-t="all">全部</button><button data-t="report">体积</button></nav>
+    <form id="fBook" class="form"></form><form id="fCover" class="form" hidden></form><form id="fAll" class="form" hidden></form><div id="fReport" class="form" hidden></div>
+  </aside>
+</main>
+<div class="drop" id="drop" hidden>松开添加</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

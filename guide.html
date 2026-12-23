@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>如何把 .vrbk 变成 VRChat 直链？ · 洱海图书馆</title>
+  <style>
+    :root { --bg:#f7f5f0; --card:#fff; --ink:#262320; --muted:#6f685f; --line:#ded8cd; --accent:#6b4e37; }
+    * { box-sizing:border-box; }
+    body { margin:0; padding:32px 18px; background:var(--bg); color:var(--ink); font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif; line-height:1.7; }
+    .wrap { max-width:740px; margin:0 auto; }
+    h1 { font-size:23px; margin:0 0 8px; }
+    h2 { font-size:17px; margin:0 0 8px; }
+    .sub { color:var(--muted); font-size:14px; margin:0 0 22px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 22px; margin-bottom:16px; }
+    .badge { display:inline-block; background:#efe8dc; color:var(--accent); font-weight:600; font-size:12px; padding:2px 8px; border-radius:6px; margin-right:6px; }
+    a.btn { display:inline-block; margin-top:8px; background:var(--accent); color:#fff; text-decoration:none; padding:8px 14px; border-radius:8px; font-size:13px; }
+    a.btn:hover { opacity:0.9; }
+    ol { margin:8px 0 0; padding-left:20px; }
+    li { margin-bottom:6px; font-size:14px; }
+    code { background:#f0ece4; padding:2px 6px; border-radius:4px; font-size:12px; }
+    .note { font-size:13px; color:var(--muted); margin:8px 0 0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>导出 .vrbk 后，3 秒拿到 VRChat 书库直链</h1>
+    <p class="sub">本转换器全部在您自己的浏览器里本地运行，不会自动把您的书上传到任何服务器。导出 <code>.vrbk</code> 后（推荐在「全部」里选「精简」格式，单文件须 ≤ 100 MB），选下面任一免费方式把文件变成直链，再贴进 VRChat 面板即可：</p>
+
+    <div class="card">
+      <h2><span class="badge">最推荐 · 临时共读</span>Litterbox（免注册，到期自动销毁）</h2>
+      <ol>
+        <li>打开 Litterbox，选择保留时间（1 小时 / 12 小时 / 24 小时 / 72 小时）；</li>
+        <li>把刚导出的 <code>.vrbk</code> 文件拖进去，等待几秒自动生成 <code>https://litter.catbox.moe/xxxx.vrbk</code>；</li>
+        <li>复制这串链接，贴进 VRChat 书架胡桃木面板点「加入」。</li>
+      </ol>
+      <a class="btn" href="https://litterbox.catbox.moe/" target="_blank" rel="noopener">打开 Litterbox（免注册 · 自动过期）</a>
+      <p class="note">单文件上限 1 GB（VRChat 书架要求 ≤ 100 MB），最适合和朋友今晚共读一次。</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="badge">最常用 · 永久直链</span>Catbox.moe（免注册，永久保存）</h2>
+      <ol>
+        <li>打开 Catbox.moe，把 <code>.vrbk</code> 文件直接拖入页面；</li>
+        <li>几秒后生成永久直链 <code>https://files.catbox.moe/xxxx.vrbk</code>；</li>
+        <li>复制链接贴进 VRChat 面板点「加入」（你的链接会被世界自动记住，下次进房可恢复）。</li>
+      </ol>
+      <a class="btn" href="https://catbox.moe/" target="_blank" rel="noopener">打开 Catbox.moe（免注册 · 永久直链）</a>
+      <p class="note">单文件上限 200 MB；海外及有代理的网络访问最稳。</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="badge">进阶 · 个人长期书柜</span>GitHub Pages / 对象存储（OSS / R2）</h2>
+      <p class="note">如果你有多套常用书库，可以建一个自己的免费 GitHub 公开仓库开启 GitHub Pages（或使用阿里云 OSS / Cloudflare R2 公开读直链），将 <code>.vrbk</code> 放进去获取长期稳定直链。</p>
+    </div>
+
+    <div class="card">
+      <h2>VRChat 客户端必开设置</h2>
+      <p class="note">进入 VRChat 后请务必开启：<code>设置（Settings）→ 舒适与安全（Comfort &amp; Safety）→ 允许不受信任的网址（Allow Untrusted URLs）</code>，否则游戏内无法下载外部书库链接。</p>
+      <a class="btn" href="./">返回书籍转换器</a>
+    </div>
+  </div>
+</body>
+</html>
