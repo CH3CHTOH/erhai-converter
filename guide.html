@@ -5,59 +5,229 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>如何把 .vrbk 变成 VRChat 直链？ · 洱海图书馆</title>
   <style>
-    :root { --bg:#f7f5f0; --card:#fff; --ink:#262320; --muted:#6f685f; --line:#ded8cd; --accent:#6b4e37; }
+    :root {
+      --bg:#f7f5f0; --card:#fff; --ink:#262320; --muted:#676057;
+      --line:#ded8cd; --accent:#6b4e37; --accent-soft:#efe8dc;
+      --teal:#0d5a5e; --teal-soft:#e6f1f1; --warn-bg:#fdf4ea; --warn-line:#ebd1b3; --warn-ink:#8a4512;
+    }
     * { box-sizing:border-box; }
-    body { margin:0; padding:32px 18px; background:var(--bg); color:var(--ink); font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif; line-height:1.7; }
-    .wrap { max-width:740px; margin:0 auto; }
-    h1 { font-size:23px; margin:0 0 8px; }
-    h2 { font-size:17px; margin:0 0 8px; }
-    .sub { color:var(--muted); font-size:14px; margin:0 0 22px; }
-    .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 22px; margin-bottom:16px; }
-    .badge { display:inline-block; background:#efe8dc; color:var(--accent); font-weight:600; font-size:12px; padding:2px 8px; border-radius:6px; margin-right:6px; }
-    a.btn { display:inline-block; margin-top:8px; background:var(--accent); color:#fff; text-decoration:none; padding:8px 14px; border-radius:8px; font-size:13px; }
+    body { margin:0; padding:32px 18px 48px; background:var(--bg); color:var(--ink); font-family:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif; line-height:1.72; }
+    .wrap { max-width:800px; margin:0 auto; }
+    h1 { font-size:24px; margin:0 0 8px; letter-spacing:.2px; }
+    h2 { font-size:17px; margin:0 0 8px; display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+    h3 { font-size:15px; margin:14px 0 6px; }
+    .sub { color:var(--muted); font-size:14px; margin:0 0 20px; }
+    .section-title { font-size:13px; font-weight:700; color:var(--muted); letter-spacing:.6px; margin:24px 0 10px; padding-left:2px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 22px; margin-bottom:14px; }
+    .card.highlight { border-color:#c6d8d7; box-shadow:0 2px 10px rgba(13,90,94,.05); }
+    .card.warn { background:var(--warn-bg); border-color:var(--warn-line); }
+    .badge { display:inline-block; background:var(--accent-soft); color:var(--accent); font-weight:600; font-size:12px; padding:2px 8px; border-radius:6px; }
+    .badge.cn { background:var(--teal-soft); color:var(--teal); }
+    .badge.free { background:#eef2e6; color:#3d6328; }
+    .actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:10px; }
+    a.btn { display:inline-block; background:var(--accent); color:#fff; text-decoration:none; padding:8px 14px; border-radius:8px; font-size:13px; }
+    a.btn.cn { background:var(--teal); }
+    a.btn.ghost { background:#fff; color:var(--ink); border:1px solid var(--line); }
     a.btn:hover { opacity:0.9; }
-    ol { margin:8px 0 0; padding-left:20px; }
+    ol, ul { margin:8px 0 0; padding-left:20px; }
     li { margin-bottom:6px; font-size:14px; }
-    code { background:#f0ece4; padding:2px 6px; border-radius:4px; font-size:12px; }
+    code { background:#f0ece4; padding:2px 6px; border-radius:4px; font-size:12.5px; font-family:Consolas,"SFMono-Regular",monospace; }
     .note { font-size:13px; color:var(--muted); margin:8px 0 0; }
+    .warn .note, .warn li { color:var(--warn-ink); }
+    .table-wrap { overflow-x:auto; margin-top:8px; }
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    th, td { padding:8px 10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; white-space:nowrap; }
+    th { color:var(--muted); font-weight:600; background:#faf8f4; }
+    td.wrap-col { white-space:normal; min-width:170px; }
+    .split { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:10px; }
+    .subcard { background:#faf8f4; border:1px solid #e8e2d7; border-radius:10px; padding:12px 14px; }
+    .subcard h3 { margin:0 0 6px; }
+    .subcard p { margin:4px 0 0; font-size:13px; color:var(--muted); }
+    @media (max-width:680px) { .split { grid-template-columns:1fr; } .card { padding:16px; } }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <h1>导出 .vrbk 后，3 秒拿到 VRChat 书库直链</h1>
-    <p class="sub">本转换器全部在您自己的浏览器里本地运行，不会自动把您的书上传到任何服务器。导出 <code>.vrbk</code> 后（推荐在「全部」里选「精简」格式，单文件须 ≤ 100 MB），选下面任一免费方式把文件变成直链，再贴进 VRChat 面板即可：</p>
+    <h1>导出 .vrbk 后，如何拿到 VRChat 可用的书库直链？</h1>
+    <p class="sub">本转换器全程在您自己的浏览器本地运行，不会自动上传您的书籍。导出 <code>.vrbk</code> 后（现已默认开启「精简」模式省体积，VRChat 单文件硬上限为 <strong>100 MB</strong>），按您的网络环境选下面任一免费方式生成直链，再贴进 VRChat 书架面板点「加入」即可。</p>
 
     <div class="card">
-      <h2><span class="badge">最推荐 · 临时共读</span>Litterbox（免注册，到期自动销毁）</h2>
+      <h2>方案速查表（优先推荐国内可直连方案）</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>托管服务</th>
+              <th>国内直连</th>
+              <th>免注册</th>
+              <th>单文件上限</th>
+              <th>保存时长</th>
+              <th>适用场景</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>tmpfile.link</strong></td>
+              <td>友好</td>
+              <td>免登录</td>
+              <td>100 MB</td>
+              <td>7 天</td>
+              <td class="wrap-col">最像 Catbox，拖入即出直链，适合临时带书共读</td>
+            </tr>
+            <tr>
+              <td><strong>tmpfiles.org</strong></td>
+              <td>可用</td>
+              <td>免登录</td>
+              <td>100 MB</td>
+              <td>1 小时</td>
+              <td class="wrap-col">免注册临时直链（需在链接里手动加 <code>/dl/</code>）</td>
+            </tr>
+            <tr>
+              <td><strong>腾讯云 EdgeOne Pages Drop</strong></td>
+              <td>极快（国内节点）</td>
+              <td>需微信/邮箱登录</td>
+              <td>25 MB</td>
+              <td>长期有效</td>
+              <td class="wrap-col">免费免备案、拖拽文件夹秒出永久直链，配合精简模式刚好放 3–5 本文字书</td>
+            </tr>
+            <tr>
+              <td><strong>Cloudflare R2</strong></td>
+              <td>稳定（自有域名）</td>
+              <td>需注册</td>
+              <td>100 MB</td>
+              <td>长期有效</td>
+              <td class="wrap-col">每月免费 10 GB + 无限流量，绑自有域名无需 ICP 备案，适合存大书库</td>
+            </tr>
+            <tr>
+              <td><strong>多吉云 / 腾讯云 COS / 阿里云 OSS</strong></td>
+              <td>国内满速</td>
+              <td>需注册 + 已备案域名</td>
+              <td>100 MB</td>
+              <td>长期有效</td>
+              <td class="wrap-col">手里已有国内备案域名时首选，多吉云每月免费 10 GB 存储 + 20 GB 流量</td>
+            </tr>
+            <tr>
+              <td><strong>GitHub Pages</strong></td>
+              <td>偏慢 / 需代理</td>
+              <td>需 GitHub 账号</td>
+              <td>网页 25 MB / Git 100 MB</td>
+              <td>长期有效</td>
+              <td class="wrap-col"><code>*.github.io</code> 在 VRChat 官方白名单内，<strong>无需开不受信任 URL</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Litterbox / Catbox</strong></td>
+              <td>直连常受阻</td>
+              <td>免登录</td>
+              <td>100 MB（VRChat 上限）</td>
+              <td>1–72 小时 / 永久</td>
+              <td class="wrap-col">海外网络或挂代理时最省心的免注册方案</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="section-title">一、国内适用方案（推荐）</div>
+
+    <div class="card highlight">
+      <h2><span class="badge cn">国内首选 · 最像 Catbox</span>tmpfile.link（免注册，拖拽即出直链）</h2>
       <ol>
-        <li>打开 Litterbox，选择保留时间（1 小时 / 12 小时 / 24 小时 / 72 小时）；</li>
-        <li>把刚导出的 <code>.vrbk</code> 文件拖进去，等待几秒自动生成 <code>https://litter.catbox.moe/xxxx.vrbk</code>；</li>
-        <li>复制这串链接，贴进 VRChat 书架胡桃木面板点「加入」。</li>
+        <li>打开 <strong>tmpfile.link</strong>，无需登录账号；</li>
+        <li>把刚导出的 <code>.vrbk</code> 文件直接拖进网页，等待上传完成；</li>
+        <li>复制生成的直链，贴进 VRChat 书架胡桃木面板点「加入」。</li>
       </ol>
-      <a class="btn" href="https://litterbox.catbox.moe/" target="_blank" rel="noopener">打开 Litterbox（免注册 · 自动过期）</a>
-      <p class="note">单文件上限 1 GB（VRChat 书架要求 ≤ 100 MB），最适合和朋友今晚共读一次。</p>
+      <div class="actions">
+        <a class="btn cn" href="https://tmpfile.link/" target="_blank" rel="noopener">打开 tmpfile.link（免注册 · 保留 7 天）</a>
+      </div>
+      <p class="note">支持单文件最大 100 MB（正好对齐 VRChat 上限）、自动保留 7 天，采用全球边缘节点加速，是国内最接近 Catbox 体验的临时共读方案。</p>
+
+      <div class="subcard" style="margin-top:12px;">
+        <h3>备选免注册临时直链：tmpfiles.org（100 MB / 保留 1 小时）</h3>
+        <p>同样免登录直接拖文件上传；但拿到链接后<strong>必须手动在域名后面加上 <code>/dl/</code></strong> 才是纯文件直链！例如把 <code>https://tmpfiles.org/12345/mybook.vrbk</code> 改成 <code>https://tmpfiles.org/dl/12345/mybook.vrbk</code> 再贴进 VRChat。</p>
+        <div class="actions">
+          <a class="btn ghost" href="https://tmpfiles.org/" target="_blank" rel="noopener">打开 tmpfiles.org（记得加 /dl/）</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card highlight">
+      <h2><span class="badge cn">国内秒开 · 免费永久</span>腾讯云 EdgeOne Pages Drop（免备案拖拽托管）</h2>
+      <ol>
+        <li>在电脑上新建一个空文件夹，把导出的 <code>.vrbk</code> 文件放进去（建议文件名为英文或数字，如 <code>mybooks.vrbk</code>）；</li>
+        <li>打开 <strong>EdgeOne Pages Drop</strong>（免费登录腾讯云账号即可，无需买服务器、无需 ICP 备案），直接把整个文件夹拖进页面；</li>
+        <li>几秒后生成专属 HTTPS 域名，例如 <code>https://xxx.edgeone.app</code>，在后面拼上文件名即得永久直链：<code>https://xxx.edgeone.app/mybooks.vrbk</code>；</li>
+        <li>也支持绑定 GitHub 仓库自动同步更新，国内边缘节点直连速度极快且稳定。</li>
+      </ol>
+      <div class="actions">
+        <a class="btn cn" href="https://edgeone.ai/pages/drop" target="_blank" rel="noopener">打开腾讯云 EdgeOne Pages Drop</a>
+      </div>
+      <p class="note">单文件上限 <strong>25 MB</strong>。配合本转换器默认开启的「精简」模式，3–5 本纯文字书通常在 10–20 MB 以内，非常适合直接托管个人常用书库；超过 25 MB 时可拆分多份 .vrbk，或使用下方对象存储方案。</p>
     </div>
 
     <div class="card">
-      <h2><span class="badge">最常用 · 永久直链</span>Catbox.moe（免注册，永久保存）</h2>
+      <h2><span class="badge cn">国内大书库 · 25–100 MB 长期存</span>对象存储（Cloudflare R2 / 多吉云 / COS / OSS）</h2>
+      <div class="split">
+        <div class="subcard">
+          <h3>Cloudflare R2（免备案首选）</h3>
+          <p>每月免费 <strong>10 GB 存储 + 无限免费流出流量</strong>。给存储桶绑定一个普通自有域名（无需国内 ICP 备案）即可开启公开读直链，单文件轻松支持至 VRChat 100 MB 上限，且独立域名不易被公共图床连坐屏蔽。</p>
+          <div class="actions">
+            <a class="btn ghost" href="https://dash.cloudflare.com/" target="_blank" rel="noopener">打开 Cloudflare 控制台</a>
+          </div>
+        </div>
+        <div class="subcard">
+          <h3>多吉云 / 腾讯云 COS / 阿里云 OSS</h3>
+          <p>如果您手里已有国内已备案域名，<strong>多吉云（DogeCloud）</strong>每月提供免费 <strong>10 GB 存储 + 20 GB 国内 CDN 流量</strong>，国内全网满速；腾讯云 COS / 阿里云 OSS 同样可直接开启公开读并复制对象直链，单文件支持至 100 MB。</p>
+          <div class="actions">
+            <a class="btn ghost" href="https://www.dogecloud.com/" target="_blank" rel="noopener">打开多吉云 DogeCloud</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title">二、官方免设置白名单与海外方案</div>
+
+    <div class="card">
+      <h2><span class="badge free">VRChat 白名单 · 免开不受信任 URL</span>GitHub Pages</h2>
       <ol>
-        <li>打开 Catbox.moe，把 <code>.vrbk</code> 文件直接拖入页面；</li>
-        <li>几秒后生成永久直链 <code>https://files.catbox.moe/xxxx.vrbk</code>；</li>
-        <li>复制链接贴进 VRChat 面板点「加入」（你的链接会被世界自动记住，下次进房可恢复）。</li>
+        <li>新建一个公开 GitHub 仓库，在仓库 <code>Settings → Pages</code> 中启用 GitHub Pages；</li>
+        <li>上传 <code>.vrbk</code> 文件（网页直接上传上限 25 MB；本地使用 <code>git push</code> 单文件可达 100 MB）；</li>
+        <li>直链格式为 <code>https://你的用户名.github.io/仓库名/books/书库名.vrbk</code>。</li>
       </ol>
-      <a class="btn" href="https://catbox.moe/" target="_blank" rel="noopener">打开 Catbox.moe（免注册 · 永久直链）</a>
-      <p class="note">单文件上限 200 MB；海外及有代理的网络访问最稳。</p>
+      <div class="actions">
+        <a class="btn" href="https://pages.github.com/" target="_blank" rel="noopener">了解 GitHub Pages</a>
+      </div>
+      <p class="note"><strong>最大优势：</strong><code>*.github.io</code> 在 VRChat 官方内置信任名单中，任何玩家即使未开启「允许不受信任的网址」也能直接加载；国内直连若较慢，可搭配代理或将同一仓库同步至 EdgeOne Pages。</p>
     </div>
 
     <div class="card">
-      <h2><span class="badge">进阶 · 个人长期书柜</span>GitHub Pages / 对象存储（OSS / R2）</h2>
-      <p class="note">如果你有多套常用书库，可以建一个自己的免费 GitHub 公开仓库开启 GitHub Pages（或使用阿里云 OSS / Cloudflare R2 公开读直链），将 <code>.vrbk</code> 放进去获取长期稳定直链。</p>
+      <h2><span class="badge">海外 / 代理环境最省心</span>Litterbox &amp; Catbox.moe（免注册）</h2>
+      <p class="note" style="margin-top:0;">国内直连通常较难访问；如果您身在海外或已开启全局代理，这两个老牌免注册工具依然非常顺手：</p>
+      <ul>
+        <li><strong>Litterbox</strong>：免注册，可选保留 1 / 12 / 24 / 72 小时自动过期，拖入即得 <code>https://litter.catbox.moe/xxxx.vrbk</code>；</li>
+        <li><strong>Catbox.moe</strong>：免注册永久保存（单文件上限 200 MB，VRChat 书架要求 ≤ 100 MB），拖入即得 <code>https://files.catbox.moe/xxxx.vrbk</code>。</li>
+      </ul>
+      <div class="actions">
+        <a class="btn ghost" href="https://litterbox.catbox.moe/" target="_blank" rel="noopener">打开 Litterbox（临时）</a>
+        <a class="btn ghost" href="https://catbox.moe/" target="_blank" rel="noopener">打开 Catbox.moe（永久）</a>
+      </div>
+    </div>
+
+    <div class="section-title">三、必看避坑与 VRChat 设置</div>
+
+    <div class="card warn">
+      <h2>为什么百度网盘 / 夸克 / 蓝奏云的链接不能用？</h2>
+      <ul>
+        <li><strong>它们给的是「下载网页」而不是文件本身：</strong>百度网盘、夸克网盘、蓝奏云、奶牛快传、文叔叔等分享链接打开后是带按钮的 HTML 页面，VRChat 无法点击网页按钮，必须提供指向 <code>.vrbk</code> 原始字节的<strong>直接下载链接（直链）</strong>。</li>
+        <li><strong>3 秒自检直链是否有效：</strong>把链接复制到浏览器新标签页回车——如果浏览器<strong>直接开始下载 <code>.vrbk</code> 文件</strong>（没有跳出网页界面），就是有效直链！</li>
+      </ul>
     </div>
 
     <div class="card">
       <h2>VRChat 客户端必开设置</h2>
-      <p class="note">进入 VRChat 后请务必开启：<code>设置（Settings）→ 舒适与安全（Comfort &amp; Safety）→ 允许不受信任的网址（Allow Untrusted URLs）</code>，否则游戏内无法下载外部书库链接。</p>
-      <a class="btn" href="./">返回书籍转换器</a>
+      <p class="note" style="margin-top:0;">除 <code>*.github.io</code> 白名单外，使用其他所有直链前请在 VRChat 内开启：<code>设置（Settings）→ 舒适与安全（Comfort &amp; Safety）→ 允许不受信任的网址（Allow Untrusted URLs）</code>，否则游戏内会提示「请允许不受信任的网址」而无法下载。</p>
+      <div class="actions">
+        <a class="btn cn" href="./">← 返回书籍转换器</a>
+      </div>
     </div>
   </div>
 </body>

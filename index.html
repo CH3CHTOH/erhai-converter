@@ -4,49 +4,73 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' blob: data:; img-src 'self' blob: data:; style-src 'self'; font-src 'self' blob: data:; base-uri 'none'; form-action 'none'">
-<title>书籍转换</title>
+<title>洱海图书馆 · 书籍转换器</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="app.css">
 </head>
 <body class="none">
 <header class="top">
-  <input id="libTitle" value="我的书架" maxlength="60" aria-label="书库名" spellcheck="false">
-  <div class="gauge" id="gauge" hidden><div class="bar"><i id="fill"></i></div><strong id="total"></strong><span id="verdict"></span></div>
-  <label class="builtin" id="builtin" hidden><input type="checkbox">内置在世界里</label>
+  <input id="libTitle" value="我的书架" maxlength="60" placeholder="输入书库名称" aria-label="书库名" spellcheck="false" data-tip="书库名称：会显示在 VRChat 书架的书库列表中，也是导出 .vrbk 文件的默认文件名。">
+  <div class="gauge" id="gauge" hidden data-tip="预计导出的 .vrbk 总体积。VRChat 外部直链单文件硬上限为 100 MB；若用腾讯云 EdgeOne Pages 等免费托管，建议控制在 25 MB 以内。"><div class="bar"><i id="fill"></i></div><strong id="total"></strong><span id="verdict"></span></div>
+  <label class="builtin" id="builtin" hidden data-tip="仅世界制作者将书库直接内置到 Unity 工程时使用：勾选后允许导出超过 100 MB 的文件（VRChat 联网直链无法下载超过 100 MB 的文件）。"><input type="checkbox">内置在世界里</label>
   <div class="grow"></div>
-  <button id="addFiles">添加文件</button>
-  <button id="addDir">添加文件夹</button>
-  <button id="save" title="Ctrl+S" disabled>保存</button>
-  <button id="export" class="primary" disabled>导出</button>
-  <a href="guide.html" target="_blank" rel="noopener" title="导出后如何把 .vrbk 变成 VRChat 直链">如何变直链？</a>
+  <button id="addFiles" data-tip="添加一个或多个电子书文件（支持 TXT、MD、EPUB、PDF，也可导入已有 .vrbk 书库或 .vrbkproj 工程继续编辑）。">添加文件</button>
+  <button id="addDir" data-tip="一次导入整个文件夹内的电子书，并自动读取同目录下的封面图和配图；文件夹名会自动设为默认书库名。">添加文件夹</button>
+  <button id="save" disabled data-tip="保存为 .vrbkproj 工程文件（快捷键 Ctrl+S），完整保留原书、封面设计与全部排版设置，方便日后重新打开继续改。注意：进 VRChat 请点右侧「导出 .vrbk」。">保存工程</button>
+  <button id="export" class="primary" disabled data-tip="生成可直接用于 VRChat 书架的 .vrbk 书库文件（默认已开启「精简」省体积模式）。导出后把文件传到直链托管，再把链接贴入房间面板即可。">导出 .vrbk</button>
+  <a href="guide.html" target="_blank" rel="noopener" data-tip="打开直链托管指南：包含国内可用的免注册临时直链、腾讯云 EdgeOne、Cloudflare R2、GitHub Pages 等免费托管步骤。">如何变直链？</a>
   <input id="fileIn" type="file" multiple accept=".txt,.md,.epub,.pdf,.vrbk,.vrbkproj,.json,.jpg,.jpeg,.png,.webp" hidden>
   <input id="dirIn" type="file" webkitdirectory hidden>
 </header>
 <main>
   <aside class="books">
     <div id="problems"></div>
-    <div class="shelf" id="shelf"></div>
+    <div class="shelf" id="shelf" data-tip="书脊缩略预览：按真实高矮与厚薄比例模拟摆在书架上的样子，点击任意书脊可快速切换选中该书。"></div>
     <ol id="list"></ol>
   </aside>
   <section class="stage" id="stage">
     <div class="empty" id="empty">
       <p class="big">拖入 TXT、EPUB、PDF、VRBK</p>
-      <p><button id="pick" class="primary">选择文件</button> <button id="pickDir">选择文件夹</button></p>
+      <p class="empty-sub">全程在您的浏览器本地转换，不上传原书；默认已开启「精简」模式以大幅缩小体积。</p>
+      <p><button id="pick" class="primary" data-tip="从电脑选择一个或多个电子书、已有 .vrbk 书库或 .vrbkproj 工程文件。">选择文件</button> <button id="pickDir" data-tip="选择包含多本电子书及配图的整个文件夹一键导入。">选择文件夹</button></p>
+      <ol class="steps">
+        <li><strong>1. 导入书籍</strong><span>拖拽或选择 TXT / EPUB / PDF（可一次多本合并成一个书库）</span></li>
+        <li><strong>2. 预览与微调</strong><span>悬停任意按钮或选项可查看说明，左侧选书，右侧改排版和封面</span></li>
+        <li><strong>3. 导出并贴直链</strong><span>点右上角「导出 .vrbk」，上传直链后贴入 VRChat 面板即可阅读</span></li>
+      </ol>
+      <p class="empty-guide"><a href="guide.html" target="_blank" rel="noopener">查看国内可用直链托管指南 →</a></p>
     </div>
     <div class="viewer" id="viewer" hidden>
-      <nav class="vtabs"><button data-v="page" class="on">书页</button><button data-v="cover">封面</button><button id="before" hidden>原扫描</button><select id="toc" aria-label="目录"></select></nav>
+      <nav class="vtabs">
+        <button data-v="page" class="on" data-tip="预览在 VRChat 中翻开实体书后的真实双页排版效果。">书页预览</button>
+        <button data-v="cover" data-tip="切换查看平面展开图与 3D 立体合书效果，并进入右侧「封面」编辑面板。">封面预览</button>
+        <button id="before" hidden data-tip="对比查看扫描版 PDF 转为黑白压缩前的原始页面效果。">原扫描对比</button>
+        <select id="toc" aria-label="目录" data-tip="选择章节快速跳转到本书对应页码。"></select>
+      </nav>
       <div class="spread" id="spread"><canvas id="cl"></canvas><canvas id="cr"></canvas></div>
-      <div class="cover" id="cover" hidden><div class="flat"><div id="flat"><canvas id="cw"></canvas></div></div><canvas id="c3" tabindex="0" aria-label="合书预览"></canvas></div>
-      <div class="pager"><button id="prev" aria-label="向左翻">←</button><input id="slider" type="range" min="0" value="0" aria-label="页码"><button id="next" aria-label="向右翻">→</button><output id="pno"></output></div>
+      <div class="cover" id="cover" hidden><div class="flat"><div id="flat"><canvas id="cw"></canvas></div></div><canvas id="c3" tabindex="0" aria-label="合书预览" data-tip="3D 合书预览：按住鼠标左键拖拽旋转查看封面、书脊与封底，滚轮缩放，双击快速翻面。"></canvas></div>
+      <div class="pager">
+        <button id="prev" aria-label="向左翻" data-tip="向左翻一跨页（也可按键盘 ← 方向键）。">←</button>
+        <input id="slider" type="range" min="0" value="0" aria-label="页码" data-tip="拖动滑块快速跳转阅读页码。">
+        <button id="next" aria-label="向右翻" data-tip="向右翻一跨页（也可按键盘 → 方向键）。">→</button>
+        <output id="pno" data-tip="当前显示的跨页页码 / 全书总页数。"></output>
+      </div>
     </div>
     <div class="busy" id="busy" hidden><span id="busyText"></span><progress id="prog" max="1" value="0"></progress></div>
   </section>
   <aside class="panel">
-    <nav class="tabs"><button data-t="book" class="on">本书</button><button data-t="cover">封面</button><button data-t="all">全部</button><button data-t="report">体积</button></nav>
+    <nav class="tabs">
+      <button data-t="book" class="on" data-tip="只修改当前选中这一本书的书名、作者、文字编码、横竖排、字号与开本，不影响书库里其他书。">本书</button>
+      <button data-t="cover" data-tip="自定义当前书籍的封面模板、配色、上传封面/书脊/封底图、烫金或凹凸工艺及精装材质质感。">封面</button>
+      <button data-t="all" data-tip="整个书库的全局设置：画质、精简/独立导出模式（默认精简）、以及全库统一的默认字体、字号、纸色与装订样式。">全部</button>
+      <button data-t="report" data-tip="查看书库各部分（正文、插图、封面、字形）占用体积、每本书大小排行，以及缺字/乱码诊断。">体积</button>
+    </nav>
+    <p class="panel-cue">提示：鼠标悬停任意选项或按钮可查看功能说明</p>
     <form id="fBook" class="form"></form><form id="fCover" class="form" hidden></form><form id="fAll" class="form" hidden></form><div id="fReport" class="form" hidden></div>
   </aside>
 </main>
 <div class="drop" id="drop" hidden>松开添加</div>
+<div id="tip" class="tip" role="tooltip" hidden></div>
 <script type="module" src="app.js"></script>
 </body>
 </html>
