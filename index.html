@@ -14,7 +14,7 @@
   <div class="gauge" id="gauge" hidden data-tip="预计导出的 .vrbk 总体积。VRChat 外部直链单文件硬上限为 100 MB；若用腾讯云 EdgeOne Pages 等免费托管，建议控制在 25 MB 以内。"><div class="bar"><i id="fill"></i></div><strong id="total"></strong><span id="verdict"></span></div>
   <label class="builtin" id="builtin" hidden data-tip="仅世界制作者将书库直接内置到 Unity 工程时使用：勾选后允许导出超过 100 MB 的文件（VRChat 联网直链无法下载超过 100 MB 的文件）。"><input type="checkbox">内置在世界里</label>
   <div class="grow"></div>
-  <button id="addFiles" data-tip="添加一个或多个电子书文件（支持 TXT、MD、EPUB、PDF，也可导入已有 .vrbk 书库或 .vrbkproj 工程继续编辑）。">添加文件</button>
+  <button id="addFiles" data-tip="添加一个或多个电子书文件（优先推荐纯文字版 EPUB、文字版 PDF、TXT，其次扫描版 PDF；也可导入已有 .vrbk 书库或 .vrbkproj 工程继续编辑）。">添加文件</button>
   <button id="addDir" data-tip="一次导入整个文件夹内的电子书，并自动读取同目录下的封面图和配图；文件夹名会自动设为默认书库名。">添加文件夹</button>
   <button id="save" disabled data-tip="保存为 .vrbkproj 工程文件（快捷键 Ctrl+S），完整保留原书、封面设计与全部排版设置，方便日后重新打开继续改。注意：进 VRChat 请点右侧「导出 .vrbk」。">保存工程</button>
   <button id="export" class="primary" disabled data-tip="生成可直接用于 VRChat 书架的 .vrbk 书库文件（默认已开启「精简」省体积模式）。导出后把文件传到直链托管，再把链接贴入房间面板即可。">导出 .vrbk</button>
@@ -32,9 +32,10 @@
     <div class="empty" id="empty">
       <p class="big">拖入 TXT、EPUB、PDF、VRBK</p>
       <p class="empty-sub">全程在您的浏览器本地转换，不上传原书；默认已开启「精简」模式以大幅缩小体积。</p>
-      <p><button id="pick" class="primary" data-tip="从电脑选择一个或多个电子书、已有 .vrbk 书库或 .vrbkproj 工程文件。">选择文件</button> <button id="pickDir" data-tip="选择包含多本电子书及配图的整个文件夹一键导入。">选择文件夹</button></p>
+      <p class="empty-rec"><strong>推荐文件：</strong>优先选<strong>纯文字版 EPUB / 文字版 PDF / TXT</strong>（字迹最清晰、体积小），其次才是<strong>扫描件 PDF</strong>。</p>
+      <p><button id="pick" class="primary" data-tip="从电脑选择一个或多个电子书（优先推荐纯文字版 EPUB / 文字版 PDF / TXT，其次扫描件），或打开已有 .vrbk / .vrbkproj 文件。">选择文件</button> <button id="pickDir" data-tip="选择包含多本电子书及配图的整个文件夹一键导入。">选择文件夹</button></p>
       <ol class="steps">
-        <li><strong>1. 导入书籍</strong><span>拖拽或选择 TXT / EPUB / PDF（可一次多本合并成一个书库）</span></li>
+        <li><strong>1. 导入书籍</strong><span>优先拖入纯文字版 EPUB / 文字版 PDF / TXT，其次扫描件（可一次多本合装）</span></li>
         <li><strong>2. 预览与微调</strong><span>悬停任意按钮或选项可查看说明，左侧选书，右侧改排版和封面</span></li>
         <li><strong>3. 导出并贴直链</strong><span>点右上角「导出 .vrbk」，上传直链后贴入 VRChat 面板即可阅读</span></li>
       </ol>
